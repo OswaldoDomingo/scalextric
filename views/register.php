@@ -5,6 +5,12 @@
 require_once __DIR__ . '/partials/header.php';
 // FUTURE: Link to session login flow
 ?>
+<div class="alert alert-info text-center">
+    <i class="bi bi-info-circle"></i>
+    Actualmente no es necesario estar registrado para inscribirse en las carreras.
+    Puedes inscribirte directamente desde la carrera que elijas.
+    <strong>En el futuro el registro previo será obligatorio.</strong>
+</div>
 <div class="row justify-content-center">
     <div class="col-md-6">
         <div class="card">
