@@ -79,12 +79,17 @@ switch ($page) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             checkCsrf();
             $participantModel = new Participant();
-            $participantModel->create([
-                'name' => htmlspecialchars(trim($_POST['name'])),
-                'email' => filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL),
-                'car' => htmlspecialchars(trim($_POST['car']))
-            ]);
-            $_SESSION['success'] = 'Registro completado. Ya puedes inscribirte en las carreras.';
+            $existing = $participantModel->getByEmail(filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL));
+            if ($existing) {
+                $_SESSION['error'] = 'El email ya está registrado. Puedes inscribirte directamente en una carrera.';
+            } else {
+                $participantModel->create([
+                    'name' => htmlspecialchars(trim($_POST['name'])),
+                    'email' => filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL),
+                    'car' => htmlspecialchars(trim($_POST['car']))
+                ]);
+                $_SESSION['success'] = 'Registro completado. Ya puedes inscribirte en las carreras.';
+            }
             header('Location: index.php?page=landing');
             exit;
         }
