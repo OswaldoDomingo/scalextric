@@ -37,6 +37,15 @@ class Participant {
         return $this->db->lastInsertId();
     }
 
+    public function update(int $id, array $data) {
+        $stmt = $this->db->prepare("UPDATE participants SET name = :name, car = :car WHERE id = :id");
+        return $stmt->execute([
+            'name' => $data['name'],
+            'car' => $data['car'],
+            'id' => $id
+        ]);
+    }
+
     public function delete(int $id) {
         $stmt = $this->db->prepare("DELETE FROM participants WHERE id = :id");
         return $stmt->execute(['id' => $id]);
