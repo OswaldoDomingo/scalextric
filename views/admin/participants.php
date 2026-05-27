@@ -4,6 +4,7 @@
  */
 $adminController = new AdminController();
 $participants = $adminController->listParticipants();
+$registrationModel = new Registration();
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -14,7 +15,6 @@ $participants = $adminController->listParticipants();
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="css/estilos.css">
-</head>
 </head>
 <body>
 <img src="img/banner.png" alt="Banner Scalextric Club" class="main-banner">
@@ -45,17 +45,31 @@ $participants = $adminController->listParticipants();
                                     <th>Nombre</th>
                                     <th>Email</th>
                                     <th>Coche</th>
+                                    <th>Carreras (N.º)</th>
                                     <th>Registrado</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($participants as $p): ?>
+                                <?php foreach ($participants as $p): 
+                                    $races = $registrationModel->getByParticipant((int)$p['id']);
+                                ?>
                                 <tr>
                                     <td><?= $p['id'] ?></td>
                                     <td><?= htmlspecialchars($p['name']) ?></td>
                                     <td><?= htmlspecialchars($p['email']) ?></td>
                                     <td><?= htmlspecialchars($p['car']) ?></td>
+                                    <td>
+                                        <?php if (empty($races)): ?>
+                                            <span class="text-muted">—</span>
+                                        <?php else: ?>
+                                            <?php foreach ($races as $r): ?>
+                                                <span class="badge bg-info me-1" title="N.º: <?= htmlspecialchars($r['participation_number']) ?>">
+                                                    <?= htmlspecialchars($r['race_name']) ?>
+                                                </span>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
+                                    </td>
                                     <td><?= htmlspecialchars($p['created_at']) ?></td>
                                     <td>
                                         <a href="#" class="btn btn-sm btn-danger" onclick="if(confirm('¿Eliminar a <?= htmlspecialchars(addslashes($p['name'])) ?>?')) location.href='index.php?page=admin_delete_participant&id=<?= $p['id'] ?>&csrf_token=<?= $_SESSION['csrf_token'] ?>'">Eliminar</a>
