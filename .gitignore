@@ -1,0 +1,12 @@
+/vendor/
+/node_modules/
+
+.env
+
+/logs/
+*.log
+
+libs/PHPMailer/
+
+.DS_Store
+Thumbs.db
