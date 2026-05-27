@@ -71,20 +71,18 @@ Apunta el DocumentRoot a `/ruta/del/proyecto/public/`.
 
 ## Imágenes de prueba
 
-| Landing | Detalle carrera | Inscripción preview |
-|---------|----------------|---------------------|
-| ![img1](public/img/img1.png) | ![img2](public/img/img2.png) | ![img3](public/img/img3.png) |
+<a href="public/img/img1.png"><img src="public/img/img1.png" width="400" alt="Landing"></a>
+<a href="public/img/img2.png"><img src="public/img/img2.png" width="400" alt="Detalle carrera"></a>
+<a href="public/img/img3.png"><img src="public/img/img3.png" width="400" alt="Inscripción preview"></a>
 
-| Confirmación | Admin dashboard | Admin participantes |
-|---------------|-----------------|-------------------|
-| ![img4](public/img/img4.png) | ![img5](public/img/img5.png) | ![img6](public/img/img6.png) |
+<a href="public/img/img4.png"><img src="public/img/img4.png" width="400" alt="Confirmación"></a>
+<a href="public/img/img5.png"><img src="public/img/img5.png" width="400" alt="Admin dashboard"></a>
+<a href="public/img/img6.png"><img src="public/img/img6.png" width="400" alt="Admin participantes"></a>
 
 ## Archivos sensibles
 
 El archivo `.env` contiene credenciales. **No lo subas al repositorio.** El `.gitignore` ya lo excluye automáticamente.
 
 ---
-
-## Imagenes de prueba
 
 Desarrollado con PHP 8+, MySQL, Bootstrap 5 y PHPMailer.
