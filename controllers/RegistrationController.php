@@ -58,6 +58,11 @@ class RegistrationController {
             ]);
             $participant = $this->participantModel->getById($participantId);
         } else {
+            $this->participantModel->update((int)$participant['id'], [
+                'name' => $name,
+                'car' => $car
+            ]);
+            $participant['name'] = $name;
             $participant['car'] = $car;
         }
 
