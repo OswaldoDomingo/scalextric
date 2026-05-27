@@ -33,7 +33,8 @@ $action = $_GET['action'] ?? '';
 $id = (int)($_GET['id'] ?? 0);
 
 function checkCsrf() {
-    if (($_POST['csrf_token'] ?? '') !== ($_SESSION['csrf_token'] ?? '')) {
+    $token = $_POST['csrf_token'] ?? $_GET['csrf_token'] ?? '';
+    if ($token !== ($_SESSION['csrf_token'] ?? '')) {
         die('CSRF token inválido');
     }
 }
