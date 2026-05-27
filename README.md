@@ -28,6 +28,24 @@ nano .env
 
 Configura las credenciales de tu base de datos y servidor SMTP.
 
+### 3. Configurar Gmail para PHPMailer
+
+El sistema usa PHPMailer para enviar correos de confirmación. Para usar Gmail:
+
+1. Activa la **verificación en dos pasos** en tu cuenta Google: [https://myaccount.google.com/security](https://myaccount.google.com/security)
+2. Genera una **Contraseña de aplicación** en: [https://myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
+3. Selecciona "Correo" y "Windows Computer"
+4. Google te dará una contraseña de 16 caracteres (ej: `abcd efgh ijkl mnop`)
+5. Copia esa contraseña (sin espacios) en el `.env`:
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=tu-email@gmail.com
+SMTP_PASS=abcd efgh ijkl mnop
+SMTP_FROM=tu-email@gmail.com
+```
+
 ### 3. Crear la base de datos
 
 ```bash
